@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+
+# Database
+notes.json
+data_catatan.json
+
+# IDEs
+.vscode/
+.idea/

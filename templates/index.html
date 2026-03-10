@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Saya - Simple Note App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>My<span>Notes</span> <small id="note-count">({{ data|length if data else 0 }})</small></h1>
+            <p>Tulis apa aja yang ada di pikiran..</p>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Cari catatan anda...">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+
+        </header>
+
+        <section class="note-input-section">
+            <form action="/tambah" method="POST" class="note-form">
+                <textarea name="isi_catatan" placeholder="Lagi mikir apa hari ini?" required></textarea>
+                <button type="submit" class="btn-primary">Simpan</button>
+            </form>
+        </section>
+
+        <section class="notes-grid">
+            {% if not data %}
+                <p style="text-align: center; color: var(--text-secondary);">Belum ada catatan nih..</p>
+            {% endif %}
+            
+            {% for n in data %}
+            <div class="note-card animate-in">
+                <div class="note-content">
+                    <p class="note-text">{{ n.isi }}</p>
+                    {% if n.dibuat_pada %}
+                    <span class="note-date">{{ n.dibuat_pada }}</span>
+                    {% endif %}
+                </div>
+                <form action="/hapus/{{ n.id }}" method="POST" class="delete-form">
+                    <button type="submit" class="btn-delete" title="Hapus">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
